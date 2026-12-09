@@ -33,16 +33,15 @@ npm run test:db
 
 HTTP-тесты проверяют формы API и ошибки. Интеграционный тест с реальной PostgreSQL создаёт и изменяет запись через HTTP, перезапускает процесс и читает запись по исходному ID. Используется отдельная БД `TEST_DATABASE_URL`.
 
-## MCP и Cursor
+## Сверка записи через MCP
+
+Прямой клиент MCP SDK запускает отдельный сервер по stdio и вызывает инструмент read_subscription. После перезапуска приложения сравните поля подписки с результатом чтения через MCP по фактическому ID.
 
 ```sh
-node scripts/configure-cursor.mjs
 npm run mcp:read -- 1
 ```
 
-Откройте эту папку в Cursor. В настройках MCP проверьте сервер `subscriptions-read-only` и инструмент `read_subscription`. Запросите чтение с фактическим ID подписки. Команда `npm run mcp:read` также вызывает этот инструмент напрямую через клиент SDK и выводит JSON для сравнения. MCP читает через роль `subscriptions_reader` с правом SELECT на `public.subscriptions`.
-
-`.cursor/mcp.json` и `.env` исключены из Git. Первая команда подставляет пути на вашей машине. Скрипт не перезаписывает существующую конфигурацию проекта.
+Сервер читает через роль subscriptions_reader с правом SELECT на public.subscriptions. Cursor для проверки не требуется. Файл .env исключён из Git. Результаты сохранены в [CHECKS.md](CHECKS.md).
 
 ## Развёртывание
 
