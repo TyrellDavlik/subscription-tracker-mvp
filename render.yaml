@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: subscription-tracker-mvp
+    runtime: node
+    region: frankfurt
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --omit=dev && npm test
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: RENDER_DATABASE_OWNER_URL
+        fromDatabase:
+          name: shopping-list-training
+          property: connectionString
+      - key: ACCESS_USER
+        value: reviewer
+      - key: ACCESS_PASSWORD
+        generateValue: true

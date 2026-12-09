@@ -1,0 +1,27 @@
+{
+  "name": "subscription-tracker-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.mjs",
+    "test": "node --test test/app.test.mjs",
+    "test:db": "node --env-file-if-exists=.env --test test/db.test.mjs",
+    "migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
+    "mcp": "node --env-file=.local/cursor-mcp.env scripts/mcp.mjs",
+    "db:local": "node scripts/local-db.mjs",
+    "mcp:read": "node --env-file-if-exists=.env scripts/read-item.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "express": "5.3.0",
+    "pg": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "embedded-postgres": "18.3.0-beta.17"
+  }
+}

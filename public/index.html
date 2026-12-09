@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Учёт подписок и регулярных платежей</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Учёт подписок и регулярных платежей</h1>
+
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">Новая подписка</h2>
+      <form id="subscription-form">
+        <div class="fields">
+          <label class="name-field">Название
+            <input name="name" maxlength="120" required placeholder="Например, интернет" aria-describedby="name-error">
+            <span class="field-error" id="name-error"></span>
+          </label>
+          <label>Сумма, ₸
+            <input name="amount" inputmode="decimal" required placeholder="0,00" aria-describedby="amount-error">
+            <span class="field-error" id="amount-error"></span>
+          </label>
+          <label>Период
+            <select name="frequency" aria-describedby="frequency-error">
+              <option value="weekly">Раз в неделю</option>
+              <option value="monthly" selected>Раз в месяц</option>
+              <option value="yearly">Раз в год</option>
+            </select>
+            <span class="field-error" id="frequency-error"></span>
+          </label>
+          <label>Следующий платёж
+            <input name="nextPaymentDate" type="date" required aria-describedby="nextPaymentDate-error">
+            <span class="field-error" id="nextPaymentDate-error"></span>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button id="save" type="submit">Добавить</button>
+          <button id="cancel" class="secondary" type="button" hidden>Отмена</button>
+          <p id="form-message" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="subscriptions" aria-labelledby="list-title">
+      <div class="list-heading">
+        <h2 id="list-title">Подписки</h2>
+        <button id="retry" class="secondary" type="button" hidden>Повторить</button>
+      </div>
+      <p id="list-message" role="status">Загружаем подписки…</p>
+      <ul id="subscriptions"></ul>
+    </section>
+    <noscript><p>Включите JavaScript, чтобы пользоваться списком подписок.</p></noscript>
+  </main>
+</body>
+</html>
